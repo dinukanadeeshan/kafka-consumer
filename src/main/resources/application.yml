@@ -3,6 +3,14 @@ spring:
     name: kafka-consumer
   kafka:
     bootstrap-servers: localhost:9092
+    security.protocol: SASL_SSL
+    properties:
+      sasl.mechanism: PLAIN
+      sasl.jaas.config: org.apache.kafka.common.security.plain.PlainLoginModule required username="producer" password="producer-secret";
+      ssl.truststore.location: ./certs/kafka.truststore.jks
+      ssl.truststore.password: changeit
+      ssl.truststore.type: JKS
+      ssl.endpoint.identification.algorithm: ""
     consumer:
       group-id: order-service
       auto-offset-reset: earliest
